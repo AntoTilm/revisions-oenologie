@@ -28,6 +28,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 | `js/carte.js` | La carte et ses fiches (`VM`, aussi exposé en `window.VM`). |
 | `js/programme.js` | `window.REGIONS` (ordre des régions, exercices disponibles) et `window.AGENDA` (échéances). |
 | `js/app.js` | Navigation, recherche, exercices et leurs données. |
+| `js/exercices-france1.js` | Les exercices au format de l'examen pour la Bourgogne, le Rhône, la Provence-Corse et le Languedoc-Roussillon. |
 | `js/regions.js` | La liste des régions et les pages régions, construites à partir des données ci-dessus. |
 | `js/accueil.js` | Le tableau de bord. |
 | `js/demarrage.js` | Le premier affichage, une fois tout construit. |
@@ -36,7 +37,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 
 - **Un cours de l'année** : compléter son entrée dans `YEAR.courses` (`js/annee.js`) : `ess` (l'essentiel), `det` (blocs repliables), `acc` (accords). Il apparaît tout seul sur la page de sa région.
 - **Une échéance** (date d'un QCM…) : une ligne dans `AGENDA` (`js/programme.js`), date au format `AAAA-MM-JJ`.
-- **Des exercices au format de l'examen pour une région** : les données et l'exercice dans `js/app.js` (modèle : Alsace, `AL_*` et `EX.al…`), une carte dans le menu de S'entraîner (`index.html`), puis la clé dans `ex` de la région (`js/programme.js`).
+- **Des exercices au format de l'examen pour une région** : une entrée dans `js/exercices-france1.js` (le format est décrit en tête du fichier). Les panneaux, les menus et les liens de la page région se créent tout seuls. Les plats doivent être ceux de la liste de l'examen, au mot près. L'Alsace reste dans `js/app.js` (`AL_*`).
 - **Une sous-région** : `window.VMX` (`js/sous-regions.js`).
 - **Un vin dégusté** : un `<article class="wine dg">` dans la section `#degustations`, dans un bloc marqué `data-r="<région>"` pour qu'il apparaisse aussi sur la page de la région ; attribut optionnel `data-photo="photos/xxx.jpg"` pour une photo de la bouteille.
 - `slides/` : captures des diapositives (`cX-NN.jpg` = cours X, diapo NN).

@@ -1176,30 +1176,32 @@ EX.alcep=()=>{
 };
 EX.alacc=()=>{const d=makeDeck(AL_ACC);const m=mcPanel("alacc",{controls:'<span class="kicker cnt"></span>',next:()=>{const x=d.next();const ok=AL_PLATS[pick(x[2])];const o=shuf([ok].concat(shuf(x[3].slice()).slice(0,3).map(k=>AL_PLATS[k])));m.f(".cnt").textContent="Vin "+d.pos+" / "+d.total;
   return{cat:"Accord mets et vins",q:x[0]+" ("+x[1]+") : quel plat de la liste proposer ?",opts:o,a:o.indexOf(ok),ex:x[4]+" Autres bons choix : "+x[2].map(k=>AL_PLATS[k]).join(" ; ")+"."};}});m.show();};
-EX.aletiq=()=>{
-  const panel=$("#x-aletiq"),box=document.createElement("div");box.className="mc";panel.appendChild(box);
-  const d=makeDeck(AL_LBL);let good=0,asked=0;
-  const APP=["Alsace","Alsace Grand Cru","Crémant d'Alsace"];
+/* L'exercice des étiquettes, commun à toutes les régions : cfg = n (région), lbl (étiquettes), app (appellations proposées), sub (sous-régions proposées).
+   Les autres régions du module France 1 l'utilisent dans js/exercices-france1.js. */
+EX.aletiq=()=>etiquettes("aletiq",{n:"Alsace",lbl:AL_LBL,app:["Alsace","Alsace Grand Cru","Crémant d'Alsace"],sub:["Haut-Rhin","Bas-Rhin","Toute l'Alsace (AOP régionale)"]});
+function etiquettes(key,cfg){
+  const panel=$("#x-"+key),box=document.createElement("div");box.className="mc";panel.appendChild(box);
+  const d=makeDeck(cfg.lbl);let good=0,asked=0;
+  const quatre=(ok,all)=>all.length<=4&&all.includes(ok)?all.slice():shuf([ok].concat(shuf(all.filter(x=>x!==ok)).slice(0,3)));
   const NIV=["AOP Régionale","AOP Grand Cru","AOP Communale","AOP 1er Cru","AOP Sous-régionale","IGP","Vin de France"];
-  const SUB=["Haut-Rhin","Bas-Rhin","Toute l'Alsace (AOP régionale)"];
   const VIN=["Pressurage direct","Rouge classique","Saignée","Méthode traditionnelle","Ancestrale","VDN","Vin naturellement doux","Macération carbonique"];
-  const GR=["Riesling","Gewurztraminer","Pinot gris","Muscat","Sylvaner","Pinot blanc","Auxerrois","Chasselas","Pinot noir","Savagnin rose","Chardonnay","Gamay","Syrah","Chenin","Sauvignon","Merlot","Meunier","Aligoté"];
+  const GR=["Riesling","Gewurztraminer","Pinot gris","Muscat","Sylvaner","Pinot blanc","Auxerrois","Chasselas","Pinot noir","Savagnin rose","Chardonnay","Gamay","Syrah","Chenin","Sauvignon","Merlot","Meunier","Aligoté","Mourvèdre","Grenache","Viognier","Marsanne","Tannat","Malbec","Cabernet franc","Sémillon","Melon de Bourgogne"];
   function cepStep(L){
     const n=L.cep.length,ok=L.cep.join(", "),bad=GR.filter(g=>!L.all.includes(g)),sets=[ok];let g=0;
     while(sets.length<4&&g++<60){const s=L.cep.slice();shuf([...Array(n).keys()]).slice(0,n>1?1+Math.floor(Math.random()*2):1).forEach(i=>{s[i]=pick(bad.filter(b=>!s.includes(b)));});const t=s.join(", ");if(!sets.includes(t))sets.push(t);}
-    return{t:n>1?"Citez 4 cépages autorisés (choisir la bonne série)":"Citez le cépage de cette appellation",o:shuf(sets),a:ok,x:"Cépages autorisés : "+L.all.join(", ")+"."};
+    return{t:L.tc||(n>1?"Citez "+n+" cépages autorisés (choisir la bonne série)":"Citez le cépage de cette appellation"),o:shuf(sets),a:ok,x:"Cépages autorisés : "+L.all.join(", ")+"."};
   }
   function show(){
     const L=d.next();
     const steps=[
-      {t:"Nom de l'appellation",o:APP.slice(),a:L.app},
+      {t:"Nom de l'appellation",o:quatre(L.app,cfg.app),a:L.app},
       {t:"Niveau hiérarchique de l'appellation",o:shuf([L.niv].concat(shuf(NIV.filter(x=>x!==L.niv)).slice(0,3))),a:L.niv,x:L.xniv},
-      {t:"Sous-région, à défaut le département",o:SUB.slice(),a:L.sub},
+      {t:"Sous-région, à défaut le département",o:quatre(L.sub,cfg.sub),a:L.sub},
       {t:"Vinification pratiquée",o:shuf([L.vin].concat(shuf(VIN.filter(x=>x!==L.vin)).slice(0,3))),a:L.vin},
       cepStep(L)];
     box.innerHTML='<div class="ex-bar"><span class="kicker">Étiquette '+d.pos+' / '+d.total+'</span><span class="score">'+good+' / '+asked+'</span></div>'+
       '<div class="lbl" aria-label="Étiquette">'+L.l.map(x=>'<span class="lbl-l lbl-'+x[1]+'">'+(x[2]?'<span class="lbl-m">effacé</span>':esc(x[0]))+'</span>').join("")+'<span class="lbl-l lbl-foot">75 cl · Mis en bouteille à la propriété</span></div>'+
-      '<p class="mini">Région : Alsace (/3). Répondez ligne par ligne, comme sur la feuille d\'examen.</p>'+
+      '<p class="mini">Région : '+esc(cfg.n)+' (/3). Répondez ligne par ligne, comme sur la feuille d\'examen.</p>'+
       steps.map((s,i)=>'<div class="al-step" data-i="'+i+'"><p class="mini">'+(i+1)+'. '+esc(s.t)+'</p><div class="q-opts'+(s.o.length===3?' three':'')+'">'+s.o.map((t,k)=>'<button type="button" data-k="'+k+'">'+esc(t)+'</button>').join("")+'</div><p class="al-fb" aria-live="polite"></p></div>').join("")+
       '<div class="al-step"><p class="mini">6. '+esc(L.oq)+' (/5)</p><p class="ex-prompt">Rédigez votre réponse sur papier, puis comparez.</p><div><button type="button" class="btn ghost al-show">Voir une réponse modèle</button></div><div class="explain" hidden>'+L.oa+'</div></div>'+
       '<div class="ex-foot"><p class="mini">Seule la question 6 n\'est pas notée ici.</p><button type="button" class="btn al-next">Étiquette suivante</button></div>';
@@ -1212,7 +1214,7 @@ EX.aletiq=()=>{
     box.querySelector(".al-next").onclick=()=>{show();panel.scrollIntoView({block:"start"});};
   }
   show();
-};
+}
 
 /* ===== Compteurs du menu ; l'exercice ouvert par défaut est le QCM de la région en cours.
    Le premier affichage (route) se fait dans js/demarrage.js, une fois l'accueil et les régions construits. ===== */
