@@ -415,9 +415,9 @@ FR1.forEach(R=>{
     const nav=document.querySelector("#"+menu+" .exmenu"),fiche=nav.querySelector('a[href="#x-fiche"]');
     if(fiche)fiche.before(a);else nav.appendChild(a);
   });
-  EX[R.k+"qcm"]=()=>simple(R.k+"qcm",R.qcm,"Question",x=>Object.assign(qFromQCM(x),{cat:R.n}));
+  EX[R.k+"qcm"]=()=>simple(R.k+"qcm",R.qcm,"Question",x=>Object.assign(qFromQCM(x),{cat:R.n,id:idQ(R.k,"qcm",x[0])}));
   EX[R.k+"acc"]=()=>simple(R.k+"acc",R.acc,"Vin",x=>{const ok=pick(x[2]),o=shuf([ok].concat(shuf(x[3].slice()).slice(0,3)));
-    return{cat:"Accord mets et vins",q:x[0]+" ("+x[1]+") : quel plat de la liste proposer ?",opts:o,a:o.indexOf(ok),ex:x[4]};});
+    return{id:idQ(R.k,"acc",x[0]),cat:"Accord mets et vins",q:x[0]+" ("+x[1]+") : quel plat de la liste proposer ?",opts:o,a:o.indexOf(ok),ex:x[4]};});
   EX[R.k+"cep"]=()=>degust(R);
   EX[R.k+"etiq"]=()=>etiquettes(R.k+"etiq",{n:R.n,lbl:R.lbl,sub:R.sub,app:[...new Set(R.lbl.map(l=>l.app))]});
   const r=window.REGIONS.find(x=>x.id===R.id);
@@ -431,8 +431,8 @@ function degust(R){
   const m=mcPanel(R.k+"cep",{controls:'<label for="'+sel+'">Type</label><select id="'+sel+'"><option value="mix">Les deux</option><option value="cep">Reconnaître le cépage</option><option value="qual">Qualificatifs de la fiche</option></select>',next:()=>{
     const v=document.getElementById(sel).value,t=v==="mix"?(Math.random()<.5?"cep":"qual"):v;
     if(t==="cep"){const x=cd.next(),o=shuf([x.c].concat(shuf(R.cep.filter(y=>y!==x).map(y=>y.c)).slice(0,3)));
-      return{cat:"Quel cépage ?",q:shuf(x.k.slice()).slice(0,3).join(" · "),opts:o,a:o.indexOf(x.c),ex:x.c+" : "+x.k.join(", ")+"."};}
-    const x=qd.next(),o=shuf([x[1]].concat(x[2]));return{cat:"Fiche de dégustation",q:x[0]+" ?",opts:o,a:o.indexOf(x[1]),ex:x[3],two:o.length===2};
+      return{id:idQ(R.k,"cep",x.c),cat:"Quel cépage ?",q:shuf(x.k.slice()).slice(0,3).join(" · "),opts:o,a:o.indexOf(x.c),ex:x.c+" : "+x.k.join(", ")+"."};}
+    const x=qd.next(),o=shuf([x[1]].concat(x[2]));return{id:idQ(R.k,"qual",x[0]),cat:"Fiche de dégustation",q:x[0]+" ?",opts:o,a:o.indexOf(x[1]),ex:x[3],two:o.length===2};
   }});
   document.getElementById(sel).onchange=()=>m.reset();m.show();
 }

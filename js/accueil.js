@@ -37,6 +37,10 @@
   }else h+='<h2>Aucune échéance à venir</h2></header>';
   h+='</section>';
 
+  /* 1 bis. la révision du jour (js/revision.js), tant qu'un examen de son module approche */
+  const RJ=window.REVISION;
+  if(RJ&&RJ.actif())h+='<section id="ac-jour">'+RJ.carte()+'</section>';
+
   /* 2. valider le module : les deux acquis */
   const row=(k,r)=>{const i="s-"+k+"-"+r.id;return '<li class="check"><input type="checkbox" id="'+i+'" data-k="'+k+':'+r.id+'"'+(S[k+":"+r.id]?' checked':'')+'><label for="'+i+'">'+E(k==="fiche"&&r.fiche?r.fiche:r.n)+'</label><a href="#r-'+r.id+'">Revoir</a></li>';};
   h+='<section id="ac-acquis"><header class="sec-head"><p class="kicker">'+E(M.t)+' · la base de 50 %</p><h2>Valider le module</h2>'+
@@ -71,6 +75,7 @@
       .map(x=>'<a class="yr-card is-ready" href="'+x[0]+'"><span class="yr-n">'+x[1]+'</span><span class="yr-t">'+x[2]+'</span></a>').join("")+'</div></section>';
 
   box.innerHTML=h;
+  window.addEventListener("revision",()=>{const c=document.getElementById("ac-jour");if(c)c.innerHTML=RJ.carte();});
 
   function upd(){
     ["qcm","fiche"].forEach(k=>{const n=regs.filter(r=>S[k+":"+r.id]).length;box.querySelectorAll('[data-p="'+k+'"]').forEach(x=>{x.textContent=n+" / "+regs.length;});});

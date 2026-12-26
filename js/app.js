@@ -432,6 +432,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* identité d'une question : région, type, texte. Sert à la révision du jour (js/revision.js) */
+const idQ=(r,t,s)=>{let h=5381;for(const c of String(s))h=(h*33^c.codePointAt(0))>>>0;return r+":"+t+":"+h.toString(36);};
 function makeDeck(arr){let order=[],i=0;return{next(){if(i>=order.length){order=shuf(arr.map((_,k)=>k));i=0;}return arr[order[i++]];},get pos(){return i;},total:arr.length};}
 const IMG=window.IMG||{};
 const src=id=>IMG[id]||("slides/"+id+".jpg");
@@ -578,6 +580,7 @@ function mcPanel(key,cfg){
     f(".q-fb").innerHTML=ok?'<span class="ok">Juste.</span>':'<span class="ko">Non.</span> Bonne réponse : « '+esc(q.opts[q.a])+' ».';
     if(q.ex||q.slide){const e=f(".explain");e.innerHTML=(q.ex?esc(q.ex):"")+(q.slide?' <button type="button" class="pi" data-slide="'+q.slide+'">voir la slide</button>':'');e.hidden=false;}
     f(".score").textContent=good+" / "+asked;
+    if(q.id&&window.noteReponse)window.noteReponse(q.id,ok);
     if(cfg.onAnswer)cfg.onAnswer(q,ok,i);
     f(".q-next").focus({preventScroll:true});
   }
@@ -1162,20 +1165,20 @@ const AL_ACC=[
  ["Crémant d'Alsace brut","vif, bulles fines, sans sucre résiduel",["cro"],["dob","gig","can","jou"],"À l'apéritif, un vin sans sucre résiduel : le crémant avec des croquettes au fromage."],
  ["Alsace Gewurztraminer Vendanges tardives","moelleux, riche et frais",["foi"],["hui","dau","boe","bro"],"Un moelleux avec le foie gras ; le cours cite aussi munster et dessert exotique (hors liste)."]
 ];
-EX.alqcm=()=>{const d=makeDeck(AL_QCM);const m=mcPanel("alqcm",{controls:'<span class="kicker cnt"></span>',next:()=>{const q=qFromQCM(d.next());q.cat="Alsace";m.f(".cnt").textContent="Question "+d.pos+" / "+d.total;return q;}});m.show();};
+EX.alqcm=()=>{const d=makeDeck(AL_QCM);const m=mcPanel("alqcm",{controls:'<span class="kicker cnt"></span>',next:()=>{const x=d.next(),q=qFromQCM(x);q.cat="Alsace";q.id=idQ("al","qcm",x[0]);m.f(".cnt").textContent="Question "+d.pos+" / "+d.total;return q;}});m.show();};
 EX.alcep=()=>{
   const opts='<label for="acMode">Type</label><select id="acMode"><option value="mix">Les deux</option><option value="cep">Reconnaître le cépage</option><option value="qual">Qualificatifs de la fiche</option></select>';
   const cd=makeDeck(AL_CEP),qd=makeDeck(AL_QUAL);
   const m=mcPanel("alcep",{controls:opts,next:()=>{
     const v=$("#acMode").value,t=v==="mix"?(Math.random()<.5?"cep":"qual"):v;
     if(t==="cep"){const x=cd.next();const o=shuf([x.c].concat(shuf(AL_CEP.filter(y=>y!==x).map(y=>y.c)).slice(0,3)));
-      return{cat:"Quel cépage ?",q:shuf(x.k.slice()).slice(0,3).join(" · "),opts:o,a:o.indexOf(x.c),ex:x.c+" : "+x.k.join(", ")+"."};}
-    const x=qd.next();const o=shuf([x[1]].concat(x[2]));return{cat:"Fiche de dégustation",q:x[0]+" ?",opts:o,a:o.indexOf(x[1]),ex:x[3],two:o.length===2};
+      return{id:idQ("al","cep",x.c),cat:"Quel cépage ?",q:shuf(x.k.slice()).slice(0,3).join(" · "),opts:o,a:o.indexOf(x.c),ex:x.c+" : "+x.k.join(", ")+"."};}
+    const x=qd.next();const o=shuf([x[1]].concat(x[2]));return{id:idQ("al","qual",x[0]),cat:"Fiche de dégustation",q:x[0]+" ?",opts:o,a:o.indexOf(x[1]),ex:x[3],two:o.length===2};
   }});
   $("#acMode").onchange=()=>m.reset();m.show();
 };
 EX.alacc=()=>{const d=makeDeck(AL_ACC);const m=mcPanel("alacc",{controls:'<span class="kicker cnt"></span>',next:()=>{const x=d.next();const ok=AL_PLATS[pick(x[2])];const o=shuf([ok].concat(shuf(x[3].slice()).slice(0,3).map(k=>AL_PLATS[k])));m.f(".cnt").textContent="Vin "+d.pos+" / "+d.total;
-  return{cat:"Accord mets et vins",q:x[0]+" ("+x[1]+") : quel plat de la liste proposer ?",opts:o,a:o.indexOf(ok),ex:x[4]+" Autres bons choix : "+x[2].map(k=>AL_PLATS[k]).join(" ; ")+"."};}});m.show();};
+  return{id:idQ("al","acc",x[0]),cat:"Accord mets et vins",q:x[0]+" ("+x[1]+") : quel plat de la liste proposer ?",opts:o,a:o.indexOf(ok),ex:x[4]+" Autres bons choix : "+x[2].map(k=>AL_PLATS[k]).join(" ; ")+"."};}});m.show();};
 /* L'exercice des étiquettes, commun à toutes les régions : cfg = n (région), lbl (étiquettes), app (appellations proposées), sub (sous-régions proposées).
    Les autres régions du module France 1 l'utilisent dans js/exercices-france1.js. */
 EX.aletiq=()=>etiquettes("aletiq",{n:"Alsace",lbl:AL_LBL,app:["Alsace","Alsace Grand Cru","Crémant d'Alsace"],sub:["Haut-Rhin","Bas-Rhin","Toute l'Alsace (AOP régionale)"]});

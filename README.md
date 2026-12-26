@@ -14,7 +14,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 - **Accueil** : tableau de bord. Prochaine échéance, les deux conditions pour valider le module (QCM réussis, fiches remises, à cocher), les épreuves de l'examen, les régions du module.
 - **Régions** : la liste des régions du programme, puis une page par région (`#r-alsace`…) : l'essentiel, les cours (chaque cours garde son adresse `#f-<cours>`), les sous-régions, les vins goûtés, les accords, les exercices. Puis les clés de l'étiquette (niveaux d'appellation, vinifications), la carte et le tableau.
 - **Dégustation** : fiche express de l'examen, méthode, fiche de l'année, vocabulaire, cépages, accords mets-vins et listes de plats, vins dégustés (l'année d'abord).
-- **S'entraîner** : un examen blanc chronométré (`#x-blanc`), les exercices rangés par épreuve (QCM, étiquettes, dégustation, accords), le vocabulaire de la fiche, puis les exercices de l'initiation.
+- **S'entraîner** : la révision du jour (`#x-jour`, les erreurs reviennent plus vite), un examen blanc chronométré (`#x-blanc`), les exercices rangés par épreuve (QCM, étiquettes, dégustation, accords), le vocabulaire de la fiche, puis les exercices de l'initiation.
 - L'**initiation** est archivée dans sa propre partie (`#initiation`), reliée depuis l'accueil.
 
 ## Les fichiers
@@ -30,6 +30,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 | `js/app.js` | Navigation, recherche, exercices et leurs données. |
 | `js/exercices-france1.js` | Les exercices au format de l'examen pour la Bourgogne, le Rhône, la Provence-Corse et le Languedoc-Roussillon. |
 | `js/examen-blanc.js` | L'examen blanc de France 1 : tirage, chrono, copie, correction, notes. Contient aussi les vins à l'aveugle (`VINS`) et les cinq idées attendues par question ouverte (`IDEES`). |
+| `js/revision.js` | La révision du jour : les questions de France 1 en cinq boîtes, le rythme jusqu'à l'examen, la carte de l'accueil. |
 | `js/regions.js` | La liste des régions et les pages régions, construites à partir des données ci-dessus. |
 | `js/accueil.js` | Le tableau de bord. |
 | `js/demarrage.js` | Le premier affichage, une fois tout construit. |
@@ -39,6 +40,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 - **Un cours de l'année** : compléter son entrée dans `YEAR.courses` (`js/annee.js`) : `ess` (l'essentiel), `det` (blocs repliables), `acc` (accords). Il apparaît tout seul sur la page de sa région.
 - **Une échéance** (date d'un QCM…) : une ligne dans `AGENDA` (`js/programme.js`), date au format `AAAA-MM-JJ`.
 - **Des exercices au format de l'examen pour une région** : une entrée dans `js/exercices-france1.js` (le format est décrit en tête du fichier). Les panneaux, les menus et les liens de la page région se créent tout seuls. Les plats doivent être ceux de la liste de l'examen, au mot près. L'Alsace reste dans `js/app.js` (`AL_*`).
+- **La révision du jour** n'a rien à recevoir : toute question ajoutée à un exercice France 1 y entre seule. Corriger une faute dans une question la fait repartir de zéro (son identité vient de son texte).
 - **Un vin pour l'examen blanc** : une entrée dans `VINS` (`js/examen-blanc.js`, format décrit en tête du fichier), après chaque cours où des vins ont été goûtés. La description dit ce que l'on perçoit, jamais les mots des cases.
 - **Une étiquette** : ajoutée dans `AL_LBL` ou `FR1`, elle entre aussi dans l'examen blanc ; il lui faut ses cinq idées dans `IDEES`, sous la clé `région:numéro`. Ajouter toujours à la fin de la liste, pour ne pas décaler les numéros.
 - **Une sous-région** : `window.VMX` (`js/sous-regions.js`).

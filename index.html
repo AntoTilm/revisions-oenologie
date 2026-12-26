@@ -26,6 +26,7 @@
   </nav>
   <ul class="subnav" data-for="accueil" aria-label="Dans l'accueil">
     <li><a href="#ac-agenda">Échéances</a></li>
+    <li><a href="#ac-jour">Révision du jour</a></li>
     <li><a href="#ac-acquis">Valider le module</a></li>
     <li><a href="#ac-epreuves">Les épreuves</a></li>
     <li><a href="#ac-regions">Régions du module</a></li>
@@ -54,6 +55,7 @@
     <li><a href="#favoris">Mes préférés</a></li>
   </ul>
   <ul class="subnav" data-for="exercices" aria-label="Exercices" hidden>
+    <li><a href="#x-jour">Aujourd'hui</a></li>
     <li><a href="#xg-blanc">Examen blanc</a></li>
     <li><a href="#xg-qcm">QCM</a></li>
     <li><a href="#xg-etiq">Étiquettes</a></li>
@@ -1191,6 +1193,13 @@
 </header>
 
 <section id="x-menu">
+  <div class="xg" id="xg-jour">
+    <div class="xg-head"><h3>Révision du jour</h3><span class="xg-pts">tous les jours</span></div>
+    <p class="xg-d">Les questions de France 1 mélangées. Ce qui est raté revient demain, ce qui est su revient de moins en moins souvent.</p>
+    <nav class="exmenu" aria-label="Révision du jour">
+      <a href="#x-jour"><span class="meta"><span class="exam-tag">5 minutes</span><span>10, 20 ou 30 questions</span></span><span class="t">La séance d'aujourd'hui</span><span class="d">QCM, étiquettes, cépages, fiche et accords.</span></a>
+    </nav>
+  </div>
   <div class="xg" id="xg-blanc">
     <div class="xg-head"><h3>Examen blanc</h3><span class="xg-pts">/100</span></div>
     <p class="xg-d">Les trois épreuves du module France 1 à la suite, avec un chrono, puis la copie corrigée.</p>
@@ -1251,6 +1260,10 @@
       <a href="#x-ordre"><span class="meta" data-count="ordre"></span><span class="t">Remettre dans l'ordre</span><span class="d">Échelles, vinifications, méthodes, dates.</span></a>
     </nav>
   </details>
+
+  <div class="ex" id="x-jour" data-ex="jour" hidden>
+    <div class="ex-title"><h3>La révision du jour</h3></div>
+  </div>
 
   <div class="ex" id="x-blanc" data-ex="blanc" hidden>
     <div class="ex-title"><h3>Examen blanc France 1</h3><span class="exam-tag">format examen</span></div>
@@ -2382,6 +2395,7 @@
 <script src="js/app.js"></script>
 <script src="js/exercices-france1.js"></script>
 <script src="js/examen-blanc.js"></script>
+<script src="js/revision.js"></script>
 <script src="js/regions.js"></script>
 <script src="js/accueil.js"></script>
 <script src="js/demarrage.js"></script>
