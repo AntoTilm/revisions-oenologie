@@ -45,17 +45,19 @@
   /* où en est la fiche à remettre d'une région : ce que disent les fiches recopiées dans « Vins dégustés » */
   const RUB=[["Œil","l'œil"],["Nez","le nez"],["Bouche","la bouche"],["Évaluation","l'évaluation"]];
   const etatFiche=r=>{
+    const ici0=window.FICHES?window.FICHES.complete(r.id):[],remplir=' <a href="#ma-fiche">Remplir une fiche</a>';
+    if(ici0.length)return "Complète dans ce navigateur, à recopier sur papier : <a href=\"#ma-fiche\">"+E(window.FICHES.titre(ici0[0]))+"</a>.";
     const vins=[...document.querySelectorAll('#degustations .block[data-r="'+r.id+'"] article.wine')].map(a=>{
       const dt=[...a.querySelectorAll("dt")].map(x=>x.textContent.trim());
       return {n:a.querySelector("h4").textContent.replace(/^\s*\d+\s*·\s*/,"").trim(),b:a.closest(".block").id,manque:RUB.filter(x=>!dt.includes(x[0])).map(x=>x[1]),l:a.querySelector("dl").textContent.length};
     }).sort((a,b)=>a.manque.length-b.manque.length||b.l-a.l);
     if(!vins.length)return "Rien de goûté cette année pour l'instant.";
     const v=vins[0],ici=vins.filter(x=>!x.manque.length).length,lien='<a href="#'+v.b+'">'+E(v.n)+'</a>';
-    if(v.manque.length===RUB.length)return vins.length+" vins goûtés, mais aucune fiche recopiée ici : il en faut une.";
+    if(v.manque.length===RUB.length)return vins.length+" vins goûtés, mais aucune fiche recopiée ici : il en faut une."+remplir;
     if(v.manque.length)return "La plus avancée : "+lien+". Il manque "+v.manque.join(" et ")+".";
     return ici+" fiche"+(ici>1?"s":"")+" complète"+(ici>1?"s":"")+" à recopier, par exemple "+lien+".";
   };
-  const row=(k,r)=>{const i="s-"+k+"-"+r.id;return '<li class="check"><input type="checkbox" id="'+i+'" data-k="'+k+':'+r.id+'"'+(S[k+":"+r.id]?' checked':'')+'><label for="'+i+'">'+E(k==="fiche"&&r.fiche?r.fiche:r.n)+'</label><a href="#r-'+r.id+'">Revoir</a>'+(k==="fiche"?'<p class="ck-note">'+etatFiche(r)+'</p>':'')+'</li>';};
+  const row=(k,r)=>{const i="s-"+k+"-"+r.id;return '<li class="check"><input type="checkbox" id="'+i+'" data-k="'+k+':'+r.id+'"'+(S[k+":"+r.id]?' checked':'')+'><label for="'+i+'">'+E(k==="fiche"&&r.fiche?r.fiche:r.n)+'</label><a href="#r-'+r.id+'">Revoir</a>'+(k==="fiche"?'<p class="ck-note" data-note="'+r.id+'">'+etatFiche(r)+'</p>':'')+'</li>';};
   h+='<section id="ac-acquis"><header class="sec-head"><p class="kicker">'+E(M.t)+' · la base de 50 %</p><h2>Valider le module</h2>'+
     '<p class="sub">Deux conditions, sans exception : réussir tous les QCM des régions, et remettre une fiche de dégustation par région, remplie (œil, nez, bouche, évaluation), au format original, sur papier, avec ton nom, agrafée.</p></header>'+
     '<div class="cols two"><div class="panel"><h4>QCM réussis · <span data-p="qcm"></span></h4><ul class="checklist">'+regs.map(r=>row("qcm",r)).join("")+'</ul></div>'+
@@ -84,11 +86,13 @@
 
   /* 5. raccourcis */
   h+='<section id="ac-liens"><header class="sec-head"><p class="kicker">À garder sous la main</p><h2>Raccourcis</h2></header><div class="yr-grid">'+
-    [["#fiche-express","Dégustation","La fiche express"],["#cepages","Dégustation","Les cépages"],["#accords","Dégustation","Les plats de l'examen"],["#degustations","Dégustation","Les vins goûtés"],["#cles-etiquette","Régions","Les clés de l'étiquette"],["#initiation","Archive","L'initiation, réussie"]]
+    [["#ma-fiche","Pendant le cours","Remplir une fiche"],["#fiche-express","Dégustation","La fiche express"],["#cepages","Dégustation","Les cépages"],["#accords","Dégustation","Les plats de l'examen"],["#degustations","Dégustation","Les vins goûtés"],["#cles-etiquette","Régions","Les clés de l'étiquette"],["#initiation","Archive","L'initiation, réussie"]]
       .map(x=>'<a class="yr-card is-ready" href="'+x[0]+'"><span class="yr-n">'+x[1]+'</span><span class="yr-t">'+x[2]+'</span></a>').join("")+'</div></section>';
 
   box.innerHTML=h;
   window.addEventListener("revision",()=>{const c=document.getElementById("ac-jour");if(c)c.innerHTML=RJ.carte();});
+  /* une fiche vient d'être touchée (js/fiche.js) : les lignes sous « Fiches remises » suivent */
+  window.addEventListener("oeno-fiches",()=>box.querySelectorAll("[data-note]").forEach(x=>{x.innerHTML=etatFiche(byId[x.dataset.note]);}));
 
   function upd(){
     ["qcm","fiche"].forEach(k=>{const n=regs.filter(r=>S[k+":"+r.id]).length;box.querySelectorAll('[data-p="'+k+'"]').forEach(x=>{x.textContent=n+" / "+regs.length;});});

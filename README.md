@@ -13,7 +13,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 
 - **Accueil** : tableau de bord. Prochaine échéance, les deux conditions pour valider le module (QCM réussis, fiches remises, à cocher), les épreuves de l'examen, les régions du module.
 - **Régions** : la liste des régions du programme, puis une page par région (`#r-alsace`…) : l'essentiel, les cours (chaque cours garde son adresse `#f-<cours>`), les sous-régions, les vins goûtés, les accords, les exercices. Puis les clés de l'étiquette (niveaux d'appellation, vinifications), la carte et le tableau.
-- **Dégustation** : fiche express de l'examen, méthode, fiche de l'année, vocabulaire, cépages, accords mets-vins et listes de plats, vins dégustés (l'année d'abord).
+- **Dégustation** : fiche express de l'examen (et le mot qui revient le plus dans les fiches), une fiche à remplir pendant le cours (`#ma-fiche` : mon analyse, puis la correction du prof), méthode, fiche de l'année, vocabulaire, cépages, accords mets-vins et listes de plats, vins dégustés (l'année d'abord).
 - **S'entraîner** : la révision du jour (`#x-jour`, les erreurs reviennent plus vite), un examen blanc chronométré (`#x-blanc`), les exercices rangés par épreuve (QCM, étiquettes, dégustation, accords), le vocabulaire de la fiche, puis les exercices de l'initiation.
 - L'**initiation** est archivée dans sa propre partie (`#initiation`), reliée depuis l'accueil.
 
@@ -32,6 +32,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 | `js/examen-blanc.js` | L'examen blanc de France 1 : tirage, chrono, copie, correction, notes. Contient aussi les vins à l'aveugle (`VINS`) et les cinq idées attendues par question ouverte (`IDEES`). |
 | `js/revision.js` | La révision du jour : les questions de France 1 en cinq boîtes, le rythme jusqu'à l'examen, la carte de l'accueil. |
 | `js/regions.js` | La liste des régions et les pages régions, construites à partir des données ci-dessus. |
+| `js/fiche.js` | La fiche à remplir pendant le cours : les rubriques de la fiche de l'année, les conseils de cohérence, les écarts avec le prof, la copie pour le site. |
 | `js/accueil.js` | Le tableau de bord. |
 | `js/demarrage.js` | Le premier affichage, une fois tout construit. |
 
@@ -44,5 +45,6 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 - **Un vin pour l'examen blanc** : une entrée dans `VINS` (`js/examen-blanc.js`, format décrit en tête du fichier), après chaque cours où des vins ont été goûtés. La description dit ce que l'on perçoit, jamais les mots des cases.
 - **Une étiquette** : ajoutée dans `AL_LBL` ou `FR1`, elle entre aussi dans l'examen blanc ; il lui faut ses cinq idées dans `IDEES`, sous la clé `région:numéro`. Ajouter toujours à la fin de la liste, pour ne pas décaler les numéros.
 - **Une sous-région** : `window.VMX` (`js/sous-regions.js`).
+- **Les fiches prises en cours** : sur le téléphone, « Remplir une fiche » puis « Copier pour Claude » donne tous les vins de la soirée, avec ce que le prof a corrigé. Rien n'est écrit dans le dépôt : les fiches restent dans le navigateur (clé `oeno-fiches-v1`).
 - **Un vin dégusté** : un `<article class="wine dg">` dans la section `#degustations`, dans un bloc marqué `data-r="<région>"` pour qu'il apparaisse aussi sur la page de la région ; attribut optionnel `data-photo="photos/xxx.jpg"` pour une photo de la bouteille.
 - `slides/` : captures des diapositives (`cX-NN.jpg` = cours X, diapo NN).

@@ -461,7 +461,7 @@ function route(){
   if(!part){part=document.getElementById("accueil");el=null;}
   showPart(part.id);
   if(el&&el.dataset.ex)openEx(el.dataset.ex);
-  if(el&&el!==part){openTo(el);const target=el;requestAnimationFrame(()=>{target.scrollIntoView({block:"start"});target.classList.remove("flash");void target.offsetWidth;if(!/^(annee|synthese|initiation|resume|cours\d|postit|carte|degustations|favoris|fiche-france|fiche-express|cles-etiquette|cepages|accords|m\d|ac-[a-z]+|xg-[a-z]+|rp-.+)$/.test(target.id)&&!target.matches(".yc,.rp,.rc"))target.classList.add("flash");});}
+  if(el&&el!==part){openTo(el);const target=el;requestAnimationFrame(()=>{target.scrollIntoView({block:"start"});target.classList.remove("flash");void target.offsetWidth;if(!/^(annee|synthese|initiation|resume|cours\d|postit|carte|degustations|favoris|fiche-france|fiche-express|ma-fiche|cles-etiquette|cepages|accords|m\d|ac-[a-z]+|xg-[a-z]+|rp-.+)$/.test(target.id)&&!target.matches(".yc,.rp,.rc"))target.classList.add("flash");});}
   else if(el===part)window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
@@ -895,6 +895,7 @@ document.querySelectorAll(".essentiel[data-course]").forEach(box=>{
     ["Impression personnelle","je n'aime pas – pas mal – j'aime – j'aime beaucoup – coup de cœur"],
     ["Accord mets-vin","« technique » et « géographique / historique »"]]]
   ];
+  window.FICHE_ANNEE=F;   /* aussi utilisée par js/fiche.js */
   const NEWW=new Set(["discret","plat","croquant"]),NEWR=new Set(["Impression personnelle","Accord mets-vin"]);
   document.getElementById("fiche-france").innerHTML='<header class="sec-head"><p class="kicker">La fiche des modules vins de France</p><h2>La fiche de dégustation de l\'année</h2><p class="sub">La même méthode qu\'à l\'initiation, avec quelques nouveautés (encadrées en couleur) : bouquet « discret », équilibre « plat », style « croquant », l\'impression personnelle et les accords mets-vins. En tête de fiche : pays, région, appellation, millésime, domaine, cuvée, cépages, alcool, lieu et prix d\'achat.</p></header>'+
     '<div class="essentiel"><p class="mini">Ce qui est noté à l\'examen (dégustation à l\'aveugle)</p><ul>'+
