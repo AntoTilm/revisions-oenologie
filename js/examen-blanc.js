@@ -11,7 +11,7 @@
      n    le vin · d  d'où viennent les cases · f  bloc des vins dégustés (facultatif)
      t    b (blanc), g (rosé) ou r (rouge) · c  couleur « r,v,b » du verre dessiné
      o z b  œil, nez, bouche : ce que l'on perçoit, SANS les mots des cases (« on lit au travers », pas « pâle »)
-     h    indice que le prof pourrait donner (facultatif)
+     h    indice écrit pour cet examen blanc, pas une phrase du prof (facultatif)
      v    cases justes : rob, nez, dt (douceur d'un blanc ou d'un rosé, tanin d'un rouge), aci, cor ; plusieurs valeurs = toutes acceptées
      cp   cépages acceptés, le prédominant d'abord · st  style, pour juger un autre plat défendable
      pl   plats justes (clés de PLATS) · pc  1 si l'accord vient du cours, 0 s'il est déduit · x  commentaire de la correction
@@ -520,7 +520,7 @@ function verre(w){
   return '<span class="bl-verre" style="--c:'+w.c+';--a:'+a+'" aria-hidden="true"><b>France 1</b></span>';
 }
 function recit(w){
-  return '<div class="bl-vin">'+verre(w)+'<dl><dt>Œil</dt><dd>'+esc(w.o)+'</dd><dt>Nez</dt><dd>'+esc(w.z)+'</dd><dt>Bouche</dt><dd>'+esc(w.b)+'</dd>'+(w.h?'<dt>Le prof précise</dt><dd>'+esc(w.h)+'</dd>':'')+'</dl></div>';
+  return '<div class="bl-vin">'+verre(w)+'<dl><dt>Œil</dt><dd>'+esc(w.o)+'</dd><dt>Nez</dt><dd>'+esc(w.z)+'</dd><dt>Bouche</dt><dd>'+esc(w.b)+'</dd>'+(w.h?'<dt>Indice</dt><dd>'+esc(w.h)+'</dd>':'')+'</dl></div>';
 }
 function copie(){
   const p=vue.p,i=vue.i,E=S.cur.lbl.length,D=S.cur.vin.length;
