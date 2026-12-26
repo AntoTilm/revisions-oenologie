@@ -1,0 +1,21 @@
+{
+  "name": "Carnet d'œnologie",
+  "short_name": "Œnologie",
+  "lang": "fr-BE",
+  "id": "/revisions-oenologie/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF9F9",
+  "theme_color": "#7B1E36",
+  "icons": [
+    { "src": "icones/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Remplir une fiche", "url": "./#ma-fiche" },
+    { "name": "Révision du jour", "url": "./#x-jour" },
+    { "name": "Examen blanc", "url": "./#x-blanc" }
+  ]
+}

@@ -60,8 +60,8 @@
   const row=(k,r)=>{const i="s-"+k+"-"+r.id;return '<li class="check"><input type="checkbox" id="'+i+'" data-k="'+k+':'+r.id+'"'+(S[k+":"+r.id]?' checked':'')+'><label for="'+i+'">'+E(k==="fiche"&&r.fiche?r.fiche:r.n)+'</label><a href="#r-'+r.id+'">Revoir</a>'+(k==="fiche"?'<p class="ck-note" data-note="'+r.id+'">'+etatFiche(r)+'</p>':'')+'</li>';};
   h+='<section id="ac-acquis"><header class="sec-head"><p class="kicker">'+E(M.t)+' · la base de 50 %</p><h2>Valider le module</h2>'+
     '<p class="sub">Deux conditions, sans exception : réussir tous les QCM des régions, et remettre une fiche de dégustation par région, remplie (œil, nez, bouche, évaluation), au format original, sur papier, avec ton nom, agrafée.</p></header>'+
-    '<div class="cols two"><div class="panel"><h4>QCM réussis · <span data-p="qcm"></span></h4><ul class="checklist">'+regs.map(r=>row("qcm",r)).join("")+'</ul></div>'+
-    '<div class="panel"><h4>Fiches remises · <span data-p="fiche"></span></h4><ul class="checklist">'+regs.map(r=>row("fiche",r)).join("")+'</ul></div></div>'+
+    '<div class="cols two"><div class="panel"><h4 role="heading" aria-level="3">QCM réussis · <span data-p="qcm"></span></h4><ul class="checklist">'+regs.map(r=>row("qcm",r)).join("")+'</ul></div>'+
+    '<div class="panel"><h4 role="heading" aria-level="3">Fiches remises · <span data-p="fiche"></span></h4><ul class="checklist">'+regs.map(r=>row("fiche",r)).join("")+'</ul></div></div>'+
     '<p class="more-hint">Les cases cochées restent dans ce navigateur : le téléphone et l\'ordinateur ne se synchronisent pas.</p></section>';
 
   /* 3. les épreuves de l'examen */

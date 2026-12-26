@@ -5,7 +5,7 @@ Site de révision des cours d'œnologie du CEFOR : les modules vins de France 20
 ## Utilisation
 
 Ouvrir `index.html` dans un navigateur — aucun serveur ni build nécessaire (les scripts sont de simples fichiers chargés dans l'ordre).
-Les polices sont chargées depuis Google Fonts (connexion Internet requise pour l'affichage exact).
+Une fois ouvert en ligne, le site se lit et se remplit aussi sans réseau (`sw.js`), et il s'installe sur le téléphone (menu du navigateur, « Ajouter à l'écran d'accueil »). Les polices viennent de Google Fonts ; à la deuxième visite, elles sont gardées elles aussi.
 
 ## Organisation
 
@@ -35,6 +35,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 | `js/fiche.js` | La fiche à remplir pendant le cours : les rubriques de la fiche de l'année, les conseils de cohérence, les écarts avec le prof, la copie pour le site. |
 | `js/accueil.js` | Le tableau de bord. |
 | `js/demarrage.js` | Le premier affichage, une fois tout construit. |
+| `sw.js`, `manifest.webmanifest`, `icones/` | La lecture sans réseau et l'installation sur le téléphone. La liste des fichiers à garder est lue dans `index.html` : rien à y ajouter. |
 
 ## Ajouter du contenu
 
