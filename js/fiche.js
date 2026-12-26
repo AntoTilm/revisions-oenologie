@@ -56,31 +56,31 @@
   /* ---- les conseils : la carte « Rester cohérent », en questions ----
      Une hésitation (« frais à nerveux ») suffit dès qu'un des deux mots convient. */
   function conseils(v,lire){
-    const g=n=>lire(v,n),l=[],tous=(n,m)=>g(n).length>0&&g(n).every(x=>m.includes(x)),un=(n,m)=>g(n).some(x=>m.includes(x)),dit=n=>g(n).length>0;
-    if(tous("Intensité aromatique",["moyennement aromatique","très aromatique"])&&tous("Bouquet",["fermé","discret"]))l.push("Un nez moyennement ou très aromatique va avec un bouquet <b>ouvert</b> (prof).");
-    if(tous("Intensité aromatique",["faiblement aromatique"])&&tous("Bouquet",["marqué par l'élevage"]))l.push("Un nez faible n'est pas « marqué par l'élevage » : le bois s'y sentirait.");
+    const g=n=>lire(v,n),l=[],ajoute=(r,t)=>l.push({r,t}),tous=(n,m)=>g(n).length>0&&g(n).every(x=>m.includes(x)),un=(n,m)=>g(n).some(x=>m.includes(x)),dit=n=>g(n).length>0;
+    if(tous("Intensité aromatique",["moyennement aromatique","très aromatique"])&&tous("Bouquet",["fermé","discret"]))ajoute("Bouquet","Un nez moyennement ou très aromatique va avec un bouquet <b>ouvert</b> (prof).");
+    if(tous("Intensité aromatique",["faiblement aromatique"])&&tous("Bouquet",["marqué par l'élevage"]))ajoute("Bouquet","Un nez faible n'est pas « marqué par l'élevage » : le bois s'y sentirait.");
     const C={"léger":["décharné","mince"],"modéré":["mince","rond","ferme"],"généreux":["rond","ferme"],"corsé":["volumineux"],"capiteux":["volumineux","musclé"]};
     const blancTrop=v.c==="blanc"&&tous("Corps",["ferme","volumineux","musclé"]);
-    if(blancTrop&&!un("Alcool",["corsé","capiteux"]))l.push("Un blanc n'est ni ferme, ni volumineux, ni musclé (prof).");
-    else if(dit("Alcool")&&dit("Corps")&&!g("Alcool").some(a=>g("Corps").some(c=>C[a].includes(c)))){const a=g("Alcool")[g("Alcool").length-1];l.push("Alcool « "+a+" » va d'habitude avec un corps <b>"+C[a].join("</b> ou <b>")+"</b>.");}
-    if(tous("Tanins",["présent","astringent"])&&tous("Corps",["décharné","mince","rond"]))l.push("Des tanins présents donnent un corps <b>ferme</b>.");
-    if(tous("Tanins",["fondu"])&&tous("Corps",["ferme"]))l.push("« Ferme » vient des tanins et de l'acidité : avec des tanins fondus, plutôt <b>rond</b>.");
-    if(tous("Viscosité",["grasse"])&&tous("Alcool",["léger","modéré"]))l.push("Des larmes grasses vont avec un alcool <b>généreux</b> ou plus.");
-    if(tous("Viscosité",["faible"])&&tous("Alcool",["généreux","corsé","capiteux"]))l.push("Des larmes faibles vont avec un alcool <b>léger</b> ou <b>modéré</b>.");
+    if(blancTrop&&!un("Alcool",["corsé","capiteux"]))ajoute("Corps","Un blanc n'est ni ferme, ni volumineux, ni musclé (prof).");
+    else if(dit("Alcool")&&dit("Corps")&&!g("Alcool").some(a=>g("Corps").some(c=>C[a].includes(c)))){const a=g("Alcool")[g("Alcool").length-1];ajoute("Corps","Alcool « "+a+" » va d'habitude avec un corps <b>"+C[a].join("</b> ou <b>")+"</b>.");}
+    if(tous("Tanins",["présent","astringent"])&&tous("Corps",["décharné","mince","rond"]))ajoute("Corps","Des tanins présents donnent un corps <b>ferme</b>.");
+    if(tous("Tanins",["fondu"])&&tous("Corps",["ferme"]))ajoute("Corps","« Ferme » vient des tanins et de l'acidité : avec des tanins fondus, plutôt <b>rond</b>.");
+    if(tous("Viscosité",["grasse"])&&tous("Alcool",["léger","modéré"]))ajoute("Alcool","Des larmes grasses vont avec un alcool <b>généreux</b> ou plus.");
+    if(tous("Viscosité",["faible"])&&tous("Alcool",["généreux","corsé","capiteux"]))ajoute("Alcool","Des larmes faibles vont avec un alcool <b>léger</b> ou <b>modéré</b>.");
     const q="Prédominance de l'équilibre";
-    if(tous(q,["alcool"])&&tous("Alcool",["léger","modéré"]))l.push("Si l'alcool domine, il est <b>généreux</b> ou plus.");
-    if(tous(q,["tanins"])&&tous("Tanins",["fondu","savoureux"]))l.push("Si les tanins dominent, ils sont <b>présents</b> ou <b>astringents</b>.");
-    if(tous(q,["acidité"])&&tous("Acidité",["souple","frais"]))l.push("Si l'acidité domine, elle est <b>nerveuse</b> ou <b>verte</b>.");
-    if(tous(q,["sucrosité"])&&tous("Sucrosité",["extra sec","sec"]))l.push("Si la sucrosité domine, le vin est au moins <b>demi-sec</b>.");
-    if(tous("Couleur",["orange","brique"])&&v.c==="rouge"&&tous("Stade d'évolution",["s'ouvre","fermé"]))l.push("Une robe orange ou brique est celle d'un vin <b>évolué</b>.");
-    if(tous("Couleur",["reflet violacé"])&&tous("Stade d'évolution",["passé"]))l.push("Une robe violacée est celle d'un vin <b>jeune</b>.");
-    if(tous("Couleur",["ambré"])&&tous("Sucrosité",["extra sec","sec"])&&tous("Stade d'évolution",["s'ouvre","fermé","épanoui"]))l.push("Un blanc ambré est <b>liquoreux</b> ou <b>très évolué</b>.");
-    const st=(b,s,t)=>{if(tous("Bouquet",b)&&dit("Stade d'évolution")&&!un("Stade d'évolution",s))l.push(t);};
+    if(tous(q,["alcool"])&&tous("Alcool",["léger","modéré"]))ajoute("Prédominance de l'équilibre","Si l'alcool domine, il est <b>généreux</b> ou plus.");
+    if(tous(q,["tanins"])&&tous("Tanins",["fondu","savoureux"]))ajoute("Prédominance de l'équilibre","Si les tanins dominent, ils sont <b>présents</b> ou <b>astringents</b>.");
+    if(tous(q,["acidité"])&&tous("Acidité",["souple","frais"]))ajoute("Prédominance de l'équilibre","Si l'acidité domine, elle est <b>nerveuse</b> ou <b>verte</b>.");
+    if(tous(q,["sucrosité"])&&tous("Sucrosité",["extra sec","sec"]))ajoute("Prédominance de l'équilibre","Si la sucrosité domine, le vin est au moins <b>demi-sec</b>.");
+    if(tous("Couleur",["orange","brique"])&&v.c==="rouge"&&tous("Stade d'évolution",["s'ouvre","fermé"]))ajoute("Stade d'évolution","Une robe orange ou brique est celle d'un vin <b>évolué</b>.");
+    if(tous("Couleur",["reflet violacé"])&&tous("Stade d'évolution",["passé"]))ajoute("Stade d'évolution","Une robe violacée est celle d'un vin <b>jeune</b>.");
+    if(tous("Couleur",["ambré"])&&tous("Sucrosité",["extra sec","sec"])&&tous("Stade d'évolution",["s'ouvre","fermé","épanoui"]))ajoute("Stade d'évolution","Un blanc ambré est <b>liquoreux</b> ou <b>très évolué</b>.");
+    const st=(b,s,t)=>{if(tous("Bouquet",b)&&dit("Stade d'évolution")&&!un("Stade d'évolution",s))ajoute("Stade d'évolution",t);};
     st(["fermé"],["fermé"],"Bouquet fermé : le stade est <b>fermé</b> aussi.");
     st(["ouvert"],["épanoui","s'ouvre","fragile"],"Bouquet ouvert : le vin <b>s'ouvre</b> ou il est <b>épanoui</b>.");
     st(["oxydé"],["passé"],"Bouquet oxydé : le vin est <b>passé</b>.");
     const G={"passé":["trop évolué"],"fragile":["à boire rapidement","à boire dans l'année"],"épanoui":["à boire dans l'année","à boire dans 2/3 ans"],"s'ouvre":["à boire dans 2/3 ans","attendre 4/5 ans"],"fermé":["attendre 4/5 ans"]};
-    if(dit("Stade d'évolution")&&dit("Potentiel de garde")&&!g("Stade d'évolution").some(s=>g("Potentiel de garde").some(p=>G[s].includes(p)))){const s=g("Stade d'évolution")[0];l.push("Un vin « "+s+" » : <b>"+G[s].join("</b> ou <b>")+"</b>.");}
+    if(dit("Stade d'évolution")&&dit("Potentiel de garde")&&!g("Stade d'évolution").some(s=>g("Potentiel de garde").some(p=>G[s].includes(p)))){const s=g("Stade d'évolution")[0];ajoute("Potentiel de garde","Un vin « "+s+" » : <b>"+G[s].join("</b> ou <b>")+"</b>.");}
     return l;
   }
 
@@ -120,7 +120,7 @@
     const sel=v[couche][r.n]||[],moi=couche==="prof"?v.moi[r.n]||[]:[];
     const d=sel.length&&sel.length<3?sel.map(m=>def(r.n,m)&&(sel.length>1?"<b>"+E(maj(m))+"</b> : ":"")+E(def(r.n,m))).filter(Boolean).join(" "):"";
     let h='<div class="fi-r" data-rub="'+E(r.n)+'"><p class="fi-n"><b>'+E(r.n)+'</b>'+(FAC.has(r.n)?' <small>s\'il y en a</small>':r.n==="Familles aromatiques"?' <small>autant qu\'il en faut</small>':'')+
-      (r.mots.some(m=>def(r.n,m))?'<button type="button" class="fi-aide" data-aide aria-label="Définitions : '+E(r.n)+'">?</button>':'')+'</p><p class="fi-mots">'+r.mots.map(m=>puce(m,sel.includes(m),moi.includes(m),"data-m")).join("")+'</p>'+(d?'<p class="fi-def">'+d+'</p>':'');
+      (r.mots.some(m=>def(r.n,m))?'<button type="button" class="fi-aide" data-aide aria-label="Définitions : '+E(r.n)+'">?</button>':'')+'</p><p class="fi-mots">'+r.mots.map(m=>puce(m,sel.includes(m),moi.includes(m),"data-m")).join("")+'</p>'+(d?'<p class="fi-def">'+d+'</p>':'')+'<p class="fi-alerte" data-alerte></p>';
     if(r.n==="Familles aromatiques"){
       const ch=couche==="prof"?"cor":"ar",mis=liste(v[ch]);
       h+=(couche==="prof"&&v.ar?'<p class="fi-def"><b>Mes arômes</b> : '+E(v.ar)+'</p>':'')+
@@ -133,9 +133,11 @@
   const champ=(v,k,l,plus)=>'<label class="fi-champ">'+l+'<input type="text" data-c="'+k+'" value="'+E(v[k]||"")+'" autocomplete="off" '+(plus||"")+'></label>';
   const choixReg=(v,k,l)=>'<label class="fi-champ">'+l+'<select data-c="'+k+'"><option value="">?</option>'+REG.map(r=>'<option value="'+r.id+'"'+(v[k]===r.id?' selected':'')+'>'+E(r.n)+'</option>').join("")+'</select></label>';
 
+  /* ce qui vaut pour cette fiche : pas de tanins restés d'une fiche passée de rouge à blanc */
+  const mesConseils=v=>{const ici=new Set(rubs(v).map(r=>r.n));return conseils(v,(x,n)=>ici.has(n)?finale(x,n):[]);};
   function bilan(v){
-    const m=manque(v),ici=new Set(rubs(v).map(r=>r.n)),c=conseils(v,(x,n)=>ici.has(n)?finale(x,n):[]);   /* pas de tanins restés d'une fiche passée de rouge à blanc */
-    return (c.length?'<div class="fi-conseils"><p class="label">À relire</p><ul>'+c.map(x=>'<li>'+x+'</li>').join("")+'</ul><p class="muted"><a href="#f-coherence">Les règles de cohérence</a> : des repères, pas des interdits.</p></div>':'')+
+    const m=manque(v),c=mesConseils(v);
+    return (c.length?'<div class="fi-conseils"><p class="label">À relire</p><ul>'+c.map(x=>'<li>'+x.t+'</li>').join("")+'</ul><p class="muted"><a href="#f-coherence">Les règles de cohérence</a> : des repères, pas des interdits.</p></div>':'')+
       '<p class="fi-manque">'+(m.length?'<b>Il manque</b> '+E(m.slice(0,6).join(", "))+(m.length>6?" et "+(m.length-6)+" autres rubriques":"")+'.':'<b class="ok">Fiche complète.</b> Elle peut être recopiée sur le papier du cours.')+'</p>'+
       (garde?'':'<p class="fi-manque"><b class="warn">Ce navigateur ne garde rien</b> : copie tes fiches avant de quitter la page.</p>');
   }
@@ -173,10 +175,12 @@
       '<p class="fi-actions"><button type="button" class="btn" data-suivant>'+(auj?"Vin suivant":"Nouvelle soirée")+'</button><button type="button" class="btn ghost" data-propre>'+(propre?"Refermer":"Voir au propre")+'</button><button type="button" class="btn ghost" data-copier>Copier cette fiche</button><button type="button" class="btn ghost" data-claude>Copier pour Claude'+(ce.length>1?" ("+ce.length+" vins)":"")+'</button><button type="button" class="fi-lien" data-retirer>Retirer ce vin</button></p><p class="fi-dit" role="status"></p>'+
       '<div class="fi-lu">'+(propre?auPropre(v):'')+'</div>'+mesEcarts()+
       (autres.length?'<p class="label">Les autres soirées</p><p class="fi-vins">'+autres.map(j=>'<button type="button" data-vin="'+soir(j)[0].id+'">'+E(dit(j))+' · '+soir(j).length+' vin'+(soir(j).length>1?"s":"")+'</button>').join("")+'</p>':'');
-    box.innerHTML=h;
+    box.innerHTML=h;alertes(v);
   }
   const verdict=v=>!v.gr||!v.r?"":v.gr===v.r?'<b class="ok">Région trouvée.</b>':'C\'était '+E(nomReg(v.r))+'.';
-  const refaire=v=>{const b=box.querySelector(".fi-bilan");if(b)b.innerHTML=bilan(v);const l=box.querySelector(".fi-lu");if(l)l.innerHTML=propre?auPropre(v):"";const d=box.querySelector(".fi-verdict");if(d)d.innerHTML=verdict(v);};
+  /* le conseil s'affiche tout de suite sous la rubrique, et tous ensemble en bas de la fiche */
+  const alertes=v=>{const c=mesConseils(v);box.querySelectorAll("[data-alerte]").forEach(p=>{const t=c.filter(x=>x.r===p.closest("[data-rub]").dataset.rub).map(x=>x.t).join(" ");if(p.innerHTML!==t)p.innerHTML=t;});};
+  const refaire=v=>{alertes(v);const b=box.querySelector(".fi-bilan");if(b)b.innerHTML=bilan(v);const l=box.querySelector(".fi-lu");if(l)l.innerHTML=propre?auPropre(v):"";const d=box.querySelector(".fi-verdict");if(d)d.innerHTML=verdict(v);};
   const dire=t=>{const p=box.querySelector(".fi-dit");if(p){p.textContent=t;clearTimeout(dire.t);dire.t=setTimeout(()=>{p.textContent="";},5000);}};
   const copier=(t,ok)=>{const f=()=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();dire(r?ok:"La copie n'a pas marché sur ce navigateur.");};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>dire(ok),f);else f();};
