@@ -1187,7 +1187,7 @@ function etiquettes(key,cfg){
   const VIN=["Pressurage direct","Rouge classique","Saignée","Méthode traditionnelle","Ancestrale","VDN","Vin naturellement doux","Macération carbonique"];
   const GR=["Riesling","Gewurztraminer","Pinot gris","Muscat","Sylvaner","Pinot blanc","Auxerrois","Chasselas","Pinot noir","Savagnin rose","Chardonnay","Gamay","Syrah","Chenin","Sauvignon","Merlot","Meunier","Aligoté","Mourvèdre","Grenache","Viognier","Marsanne","Tannat","Malbec","Cabernet franc","Sémillon","Melon de Bourgogne"];
   function cepStep(L){
-    const n=L.cep.length,ok=L.cep.join(", "),bad=GR.filter(g=>!L.all.includes(g)),sets=[ok];let g=0;
+    const n=L.cep.length,ok=L.cep.join(", "),exclus=L.all.concat(L.non||[]),bad=GR.filter(g=>!exclus.some(c=>c===g||c.startsWith(g+" ")||g.startsWith(c+" "))),sets=[ok];let g=0;
     while(sets.length<4&&g++<60){const s=L.cep.slice();shuf([...Array(n).keys()]).slice(0,n>1?1+Math.floor(Math.random()*2):1).forEach(i=>{s[i]=pick(bad.filter(b=>!s.includes(b)));});const t=s.join(", ");if(!sets.includes(t))sets.push(t);}
     return{t:L.tc||(n>1?"Citez "+n+" cépages autorisés (choisir la bonne série)":"Citez le cépage de cette appellation"),o:shuf(sets),a:ok,x:"Cépages autorisés : "+L.all.join(", ")+"."};
   }
