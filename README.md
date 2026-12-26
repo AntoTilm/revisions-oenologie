@@ -34,6 +34,7 @@ Quatre parties, une seule barre de navigation, et une recherche globale en haut 
 | `js/regions.js` | La liste des régions et les pages régions, construites à partir des données ci-dessus. |
 | `js/fiche.js` | La fiche à remplir pendant le cours : les rubriques de la fiche de l'année, les conseils de cohérence, les écarts avec le prof, la copie pour le site. |
 | `js/accueil.js` | Le tableau de bord. |
+| `js/sauvegarde.js` | « Garder une copie » : tout ce que le navigateur retient, dans un fichier à reprendre sur un autre appareil. Une nouvelle clé de mémoire s'ajoute à `CLES`. |
 | `js/demarrage.js` | Le premier affichage, une fois tout construit. |
 | `sw.js`, `manifest.webmanifest`, `icones/` | La lecture sans réseau et l'installation sur le téléphone. La liste des fichiers à garder est lue dans `index.html` : rien à y ajouter. |
 

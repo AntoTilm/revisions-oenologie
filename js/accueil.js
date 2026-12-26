@@ -62,7 +62,7 @@
     '<p class="sub">Deux conditions, sans exception : réussir tous les QCM des régions, et remettre une fiche de dégustation par région, remplie (œil, nez, bouche, évaluation), au format original, sur papier, avec ton nom, agrafée.</p></header>'+
     '<div class="cols two"><div class="panel"><h4 role="heading" aria-level="3">QCM réussis · <span data-p="qcm"></span></h4><ul class="checklist">'+regs.map(r=>row("qcm",r)).join("")+'</ul></div>'+
     '<div class="panel"><h4 role="heading" aria-level="3">Fiches remises · <span data-p="fiche"></span></h4><ul class="checklist">'+regs.map(r=>row("fiche",r)).join("")+'</ul></div></div>'+
-    '<p class="more-hint">Les cases cochées restent dans ce navigateur : le téléphone et l\'ordinateur ne se synchronisent pas.</p></section>';
+    '<p class="more-hint">Les cases cochées restent dans ce navigateur : le téléphone et l\'ordinateur ne se synchronisent pas. <a href="#ac-copie">Passer sur un autre appareil</a>.</p></section>';
 
   /* 3. les épreuves de l'examen */
   const card=(t,pts,txt,links)=>'<div class="panel"><h3>'+t+' <span class="pts">'+pts+'</span></h3><p>'+txt+'</p><p class="links">'+links.map(l=>'<a href="'+l[0]+'">'+l[1]+'</a>').join("")+'</p></div>';
