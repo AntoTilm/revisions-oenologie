@@ -4,7 +4,7 @@
    Les réponses données dans les exercices ordinaires comptent aussi (window.noteReponse, appelée par mcPanel).
    Rien à tenir à jour : une question ajoutée dans AL_* (js/app.js) ou FR1 (js/exercices-france1.js) entre toute seule. Son identité
    vient de son texte : la reformuler la remet à neuf.
-   Mémoire de ce navigateur, clé « oeno-revision-v1 » : i = question -> [boîte, jour où elle revient, erreurs], j = jour -> [réponses, justes, séance finie]. */
+   Mémoire de ce navigateur, clé « oeno-jour-v1 » (« oeno-revision-v1 » est à la liste de révision de l'initiation, js/app.js) : i = question -> [boîte, jour où elle revient, erreurs], j = jour -> [réponses, justes, séance finie]. */
 (function(){
 const host=document.getElementById("x-jour");
 if(!host||!window.FR1||!window.YEAR)return;
@@ -36,9 +36,10 @@ RG.forEach(R=>{
 const PAR=new Map(Q.map(q=>[q.id,q]));
 
 /* ---------- mémoire ---------- */
-const KEY="oeno-revision-v1";let S={i:{},j:{},n:20};
-try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&typeof x==="object")S=Object.assign(S,x);}catch(e){}
+const KEY="oeno-jour-v1";let S={i:{},j:{},n:20};
+/* le premier jour, les deux partageaient la même clé : on reprend ce qui s'y trouve encore */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("oeno-revision-v1")||"null");if(x&&x.i&&x.j){S={i:x.i,j:x.j,n:x.n||20};save();}}catch(e){}
 const jour=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),J=()=>jour(new Date());
 const exam=(window.AGENDA||[]).filter(a=>a.m===MOD).map(a=>{const p=a.d.split("-").map(Number);return jour(new Date(p[0],p[1]-1,p[2]));}).sort((a,b)=>a-b);
 const prochain=()=>exam.find(d=>d>=J());
