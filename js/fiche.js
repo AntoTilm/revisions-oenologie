@@ -134,7 +134,7 @@
   const choixReg=(v,k,l)=>'<label class="fi-champ">'+l+'<select data-c="'+k+'"><option value="">?</option>'+REG.map(r=>'<option value="'+r.id+'"'+(v[k]===r.id?' selected':'')+'>'+E(r.n)+'</option>').join("")+'</select></label>';
 
   function bilan(v){
-    const m=manque(v),c=conseils(v,(x,n)=>finale(x,n));
+    const m=manque(v),ici=new Set(rubs(v).map(r=>r.n)),c=conseils(v,(x,n)=>ici.has(n)?finale(x,n):[]);   /* pas de tanins restés d'une fiche passée de rouge à blanc */
     return (c.length?'<div class="fi-conseils"><p class="label">À relire</p><ul>'+c.map(x=>'<li>'+x+'</li>').join("")+'</ul><p class="muted"><a href="#f-coherence">Les règles de cohérence</a> : des repères, pas des interdits.</p></div>':'')+
       '<p class="fi-manque">'+(m.length?'<b>Il manque</b> '+E(m.slice(0,6).join(", "))+(m.length>6?" et "+(m.length-6)+" autres rubriques":"")+'.':'<b class="ok">Fiche complète.</b> Elle peut être recopiée sur le papier du cours.')+'</p>'+
       (garde?'':'<p class="fi-manque"><b class="warn">Ce navigateur ne garde rien</b> : copie tes fiches avant de quitter la page.</p>');
