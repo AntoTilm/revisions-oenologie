@@ -42,9 +42,22 @@
   if(RJ&&RJ.actif())h+='<section id="ac-jour">'+RJ.carte()+'</section>';
 
   /* 2. valider le module : les deux acquis */
-  const row=(k,r)=>{const i="s-"+k+"-"+r.id;return '<li class="check"><input type="checkbox" id="'+i+'" data-k="'+k+':'+r.id+'"'+(S[k+":"+r.id]?' checked':'')+'><label for="'+i+'">'+E(k==="fiche"&&r.fiche?r.fiche:r.n)+'</label><a href="#r-'+r.id+'">Revoir</a></li>';};
+  /* où en est la fiche à remettre d'une région : ce que disent les fiches recopiées dans « Vins dégustés » */
+  const RUB=[["Œil","l'œil"],["Nez","le nez"],["Bouche","la bouche"],["Évaluation","l'évaluation"]];
+  const etatFiche=r=>{
+    const vins=[...document.querySelectorAll('#degustations .block[data-r="'+r.id+'"] article.wine')].map(a=>{
+      const dt=[...a.querySelectorAll("dt")].map(x=>x.textContent.trim());
+      return {n:a.querySelector("h4").textContent.replace(/^\s*\d+\s*·\s*/,"").trim(),b:a.closest(".block").id,manque:RUB.filter(x=>!dt.includes(x[0])).map(x=>x[1]),l:a.querySelector("dl").textContent.length};
+    }).sort((a,b)=>a.manque.length-b.manque.length||b.l-a.l);
+    if(!vins.length)return "Rien de goûté cette année pour l'instant.";
+    const v=vins[0],ici=vins.filter(x=>!x.manque.length).length,lien='<a href="#'+v.b+'">'+E(v.n)+'</a>';
+    if(v.manque.length===RUB.length)return vins.length+" vins goûtés, mais aucune fiche recopiée ici : il en faut une.";
+    if(v.manque.length)return "La plus avancée : "+lien+". Il manque "+v.manque.join(" et ")+".";
+    return ici+" fiche"+(ici>1?"s":"")+" complète"+(ici>1?"s":"")+" à recopier, par exemple "+lien+".";
+  };
+  const row=(k,r)=>{const i="s-"+k+"-"+r.id;return '<li class="check"><input type="checkbox" id="'+i+'" data-k="'+k+':'+r.id+'"'+(S[k+":"+r.id]?' checked':'')+'><label for="'+i+'">'+E(k==="fiche"&&r.fiche?r.fiche:r.n)+'</label><a href="#r-'+r.id+'">Revoir</a>'+(k==="fiche"?'<p class="ck-note">'+etatFiche(r)+'</p>':'')+'</li>';};
   h+='<section id="ac-acquis"><header class="sec-head"><p class="kicker">'+E(M.t)+' · la base de 50 %</p><h2>Valider le module</h2>'+
-    '<p class="sub">Deux conditions, sans exception : réussir tous les QCM des régions, et remettre une fiche de dégustation par région, remplie, au format original, sur papier, avec ton nom, agrafée.</p></header>'+
+    '<p class="sub">Deux conditions, sans exception : réussir tous les QCM des régions, et remettre une fiche de dégustation par région, remplie (œil, nez, bouche, évaluation), au format original, sur papier, avec ton nom, agrafée.</p></header>'+
     '<div class="cols two"><div class="panel"><h4>QCM réussis · <span data-p="qcm"></span></h4><ul class="checklist">'+regs.map(r=>row("qcm",r)).join("")+'</ul></div>'+
     '<div class="panel"><h4>Fiches remises · <span data-p="fiche"></span></h4><ul class="checklist">'+regs.map(r=>row("fiche",r)).join("")+'</ul></div></div>'+
     '<p class="more-hint">Les cases cochées restent dans ce navigateur : le téléphone et l\'ordinateur ne se synchronisent pas.</p></section>';
