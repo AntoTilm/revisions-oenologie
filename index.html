@@ -54,6 +54,7 @@
     <li><a href="#favoris">Mes préférés</a></li>
   </ul>
   <ul class="subnav" data-for="exercices" aria-label="Exercices" hidden>
+    <li><a href="#xg-blanc">Examen blanc</a></li>
     <li><a href="#xg-qcm">QCM</a></li>
     <li><a href="#xg-etiq">Étiquettes</a></li>
     <li><a href="#xg-degust">Dégustation</a></li>
@@ -1190,6 +1191,13 @@
 </header>
 
 <section id="x-menu">
+  <div class="xg" id="xg-blanc">
+    <div class="xg-head"><h3>Examen blanc</h3><span class="xg-pts">/100</span></div>
+    <p class="xg-d">Les trois épreuves du module France 1 à la suite, avec un chrono, puis la copie corrigée.</p>
+    <nav class="exmenu" aria-label="Examen blanc">
+      <a href="#x-blanc"><span class="meta"><span class="exam-tag">format examen</span><span>3 h ou 1 h 30</span></span><span class="t">France 1 : examen blanc</span><span class="d">Cinq étiquettes, cinq vins à l'aveugle, un plat par vin.</span></a>
+    </nav>
+  </div>
   <div class="xg" id="xg-qcm">
     <div class="xg-head"><h3>QCM des régions</h3><span class="xg-pts">acquis</span></div>
     <p class="xg-d">Un QCM par région, à réussir pour valider le module.</p>
@@ -1243,6 +1251,10 @@
       <a href="#x-ordre"><span class="meta" data-count="ordre"></span><span class="t">Remettre dans l'ordre</span><span class="d">Échelles, vinifications, méthodes, dates.</span></a>
     </nav>
   </details>
+
+  <div class="ex" id="x-blanc" data-ex="blanc" hidden>
+    <div class="ex-title"><h3>Examen blanc France 1</h3><span class="exam-tag">format examen</span></div>
+  </div>
 
   <div class="ex" id="x-nuage" data-ex="nuage">
     <div class="ex-title"><h3>Nuage de mots</h3><span class="exam-tag">format initiation</span></div>
@@ -2369,6 +2381,7 @@
 <script src="js/programme.js"></script>
 <script src="js/app.js"></script>
 <script src="js/exercices-france1.js"></script>
+<script src="js/examen-blanc.js"></script>
 <script src="js/regions.js"></script>
 <script src="js/accueil.js"></script>
 <script src="js/demarrage.js"></script>

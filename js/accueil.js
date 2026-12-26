@@ -48,7 +48,7 @@
   /* 3. les épreuves de l'examen */
   const card=(t,pts,txt,links)=>'<div class="panel"><h3>'+t+' <span class="pts">'+pts+'</span></h3><p>'+txt+'</p><p class="links">'+links.map(l=>'<a href="'+l[0]+'">'+l[1]+'</a>').join("")+'</p></div>';
   h+='<section id="ac-epreuves"><header class="sec-head"><p class="kicker">'+E(M.exam)+'</p><h2>Les épreuves de l\'examen</h2>'+
-    '<p class="sub">Trois épreuves sur 100, ramenées sur 100. Une épreuve sous 50 compte pour 50 si les acquis sont atteints. 3 h en tout, 1 h 30 pour le théorique seul.</p></header><div class="ac-ep">'+
+    '<p class="sub">Trois épreuves sur 100, ramenées sur 100. Une épreuve sous 50 compte pour 50 si les acquis sont atteints. 3 h en tout, 1 h 30 pour le théorique seul.</p></header>'+(cm===1?'<p class="ac-blanc"><a class="btn" href="#x-blanc">Passer un examen blanc</a></p>':'')+'<div class="ac-ep">'+
     card("Étiquettes","/100","Région /3, sous-région, appellation, niveau /4, vinification /4, quatre cépages /4 et une question /5 : "+E(M.q5.charAt(0).toLowerCase()+M.q5.slice(1))+". Des mentions peuvent être effacées.",[["#cles-etiquette","Les clés de l'étiquette"],["#xg-etiq","S'entraîner"]])+
     card("Dégustation à l'aveugle","/100","Cinq vins de cinq régions, déjà dégustés en classe : région /5, cépage /5, puis cinq cases sur 2 points.",[["#fiche-express","La fiche express"],["#xg-degust","S'entraîner"]])+
     card("Accords mets-vins","/100","Un plat par vin, choisi dans la liste donnée à l'examen ("+M.mets.length+" plats).",[["#accords","La liste des plats"],["#xg-acc","S'entraîner"]])+

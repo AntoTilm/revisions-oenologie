@@ -61,7 +61,7 @@ lbl:[
  {l:[["Bouzeron","app"],["2024","mil"]],app:"Bouzeron",niv:"AOP Communale",sub:"Côte chalonnaise",vin:"Pressurage direct",cep:["Aligoté"],all:["Aligoté"],
   xniv:"Bouzeron est une commune de la Côte chalonnaise.",
   oq:"Qu'est-ce qui rend cette appellation particulière ?",
-  oa:"C'est l'AOP communale consacrée à l'<b>aligoté, à 100 %</b>, alors que les autres blancs communaux de Bourgogne sont presque tous en chardonnay. Un vin vif, tendu, floral. Ailleurs, l'aligoté sort en AOP régionale Bourgogne Aligoté. Accord du cours : escargots à l'ail."},
+  oa:"C'est l'<b>AOP communale</b> consacrée à l'<b>aligoté, à 100 %</b>, alors que les autres blancs communaux de Bourgogne sont presque tous en <b>chardonnay</b>. Un vin vif, tendu, floral. Ailleurs, l'aligoté sort en <b>AOP régionale</b> Bourgogne Aligoté. Accord du cours : escargots à l'ail."},
  {l:[["Meursault","app"],["Le Limozin","cru"],["Blanc","men"],["2021","mil"]],app:"Meursault",niv:"AOP Communale",sub:"Côte de Beaune",vin:"Pressurage direct",cep:["Chardonnay"],all:["Chardonnay"],non:["Pinot blanc"],
   xniv:"Un nom de lieu-dit sans la mention « 1er cru » : on reste au niveau communal. Vin goûté en cours.",
   oq:"Le nom « Le Limozin » change-t-il le niveau de l'appellation ?",
