@@ -117,6 +117,7 @@ function fin(){
 box.addEventListener("click",e=>{const b=e.target.closest("[data-rj]");if(!b)return;if(b.dataset.rj==="go")lancer();else debut();host.scrollIntoView({block:"start"});});
 box.addEventListener("change",e=>{if(e.target.name==="rjn"){S.n=+e.target.value;save();debut();}});
 EX.jour=debut;
+relireAuRetour(KEY,()=>S,x=>{if(!x.i||!x.j)return;S={i:x.i,j:x.j,n:x.n||20};if(box.firstChild&&!box.querySelector(".mc"))debut();window.dispatchEvent(new Event("revision"));});
 /* revenir sur l'exercice un autre jour : l'écran de départ se remet à jour */
 let ouvert=J();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&J()!==ouvert){ouvert=J();if(box.firstChild&&!box.querySelector(".mc"))debut();window.dispatchEvent(new Event("revision"));}});
 

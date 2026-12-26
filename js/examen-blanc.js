@@ -427,7 +427,8 @@ function tick(){
 }
 function pause(){if(!S.cur||S.cur.fini)return;S.cur.run=false;clearInterval(tic);tic=null;save();rendre();}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.cur&&S.cur.run&&!S.cur.fini)pause();});
-window.addEventListener("pagehide",()=>{if(S.cur&&!S.cur.fini)save();});
+window.addEventListener("pagehide",()=>{if(S.cur&&S.cur.run&&!S.cur.fini)save();}); /* en pause, tout est déjà gardé : un vieil onglet qu'on ferme n'écrase rien */
+relireAuRetour(KEY,()=>S,x=>{if(S.cur&&S.cur.run)return;S=Object.assign({cur:null,hist:[],vus:{}},x);if(S.cur&&!(S.cur.lbl.every(etq)&&S.cur.vin.every(vin)))S.cur=null;if(box.firstChild)rendre();});
 
 /* ---------- notation ---------- */
 const net=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/œ/g,"oe").replace(/\b(1er|1re|premier)\b/g,"premier").replace(/\bst\b/g,"saint").replace(/[^a-z0-9]+/g," ").trim();

@@ -99,5 +99,6 @@
     box.querySelectorAll("[data-b]").forEach(x=>{const on=!!S[x.dataset.b];x.classList.toggle("on",on);x.textContent=(x.dataset.b.startsWith("qcm")?"QCM":"Fiche")+(on?" ✓":"");});
   }
   box.addEventListener("change",e=>{const c=e.target.closest("input[data-k]");if(!c)return;S[c.dataset.k]=c.checked;save();upd();});
+  relireAuRetour(KEY,()=>S,x=>{S=x;box.querySelectorAll("input[data-k]").forEach(c=>{c.checked=!!S[c.dataset.k];});upd();});
   upd();
 })();

@@ -520,6 +520,17 @@ document.querySelectorAll("[data-ladders]").forEach(box=>{
   });
 });
 
+/* ===== Le site ouvert dans deux onglets =====
+   Chaque onglet travaille sur sa copie de ce que le navigateur garde. Un onglet resté ouvert depuis hier effacerait ce qui a été
+   fait depuis dans un autre : il relit donc la mémoire quand il revient à l'écran, et quand un autre onglet écrit.
+   etat() rend sa copie, prendre(x) la remplace et redessine. */
+function relireAuRetour(cle,etat,prendre){
+  const lire=()=>{try{const t=localStorage.getItem(cle);if(t&&t!==JSON.stringify(etat())){const x=JSON.parse(t);if(x&&typeof x==="object")prendre(x);}}catch(e){}};
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)lire();});
+  window.addEventListener("pageshow",e=>{if(e.persisted)lire();});
+  window.addEventListener("storage",e=>{if(e.key===cle)lire();});
+}
+
 /* ===== Liste de révision ===== */
 (function(){
   const KEY="oeno-revision-v1";let saved={};
@@ -527,6 +538,7 @@ document.querySelectorAll("[data-ladders]").forEach(box=>{
   const boxes=[...document.querySelectorAll(".check input")];
   const upd=()=>{$("#progress").textContent=boxes.filter(b=>b.checked).length+" / "+boxes.length+" revus";};
   boxes.forEach(b=>{b.checked=!!saved[b.id];b.addEventListener("change",()=>{saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}upd();});});
+  relireAuRetour(KEY,()=>saved,x=>{saved=x;boxes.forEach(b=>{b.checked=!!saved[b.id];});upd();});
   upd();
 })();
 

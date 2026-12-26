@@ -221,7 +221,7 @@
     if(k==="ar"||k==="cor"){const l=liste(v[k]);box.querySelectorAll("[data-ar]").forEach(b=>b.setAttribute("aria-pressed",l.includes(b.dataset.ar)));}
     if(k==="dom"||k==="app"){const b=box.querySelector('[data-vin="'+v.id+'"]');if(b)b.lastChild.textContent=(soir(v.d).indexOf(v)+1)+(court(v)?" · "+court(v):"");}};
   box.addEventListener("input",ecrire);
-  addEventListener("storage",e=>{if(e.key===CLE&&!box.contains(document.activeElement)){try{const x=JSON.parse(e.newValue||"null");if(x&&Array.isArray(x.vins)){S=x;rendre();}}catch(err){}}});
+  relireAuRetour(CLE,()=>S,x=>{if(!Array.isArray(x.vins))return;const ici=S.cur;S=x;if(S.vins.some(v=>v.id===ici))S.cur=ici;rendre();window.dispatchEvent(new Event("oeno-fiches"));});
   if(S.vins.length&&!cur())S.cur=S.vins[S.vins.length-1].id;
   rendre();
 
